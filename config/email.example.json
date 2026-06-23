@@ -1,0 +1,8 @@
+{
+  "smtp_host": "smtp.office365.com",
+  "smtp_port": 587,
+  "smtp_tls": true,
+  "smtp_user": "etrade@kingdomdatesuae.com",
+  "smtp_password": "YOUR_APP_PASSWORD_OR_SMTP_PASSWORD",
+  "smtp_from": "etrade@kingdomdatesuae.com"
+}

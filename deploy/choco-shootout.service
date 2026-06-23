@@ -1,0 +1,16 @@
+[Unit]
+Description=Choco Dubai Penalty Shootout
+After=network.target
+
+[Service]
+Type=simple
+User=www-data
+Group=www-data
+WorkingDirectory=/var/www/choco-shootout
+ExecStart=/usr/bin/python3 /var/www/choco-shootout/server.py
+Environment=PORT=8765
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

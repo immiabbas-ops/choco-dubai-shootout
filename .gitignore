@@ -1,0 +1,35 @@
+# Secrets & runtime data
+config/email.json
+data/claims.json
+data/
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+*.log
+
+# Duplicate source assets (processed copies live in assets/products/)
+assets/ASSORTED_100GM.png
+assets/biscoff dates.png
+assets/CARAMEL_100GM.png
+assets/COCONUT_100GM.png
+assets/COFFEE_100GM.png
+assets/croissant dates.png
+assets/DARK_100GM.png
+assets/MANGO_100GM.png
+assets/matcha dates.png
+assets/PISTACHIO_100GM.png
+assets/product.png
+assets/raffaello dates.png
+assets/RUBY_100GM.png
+assets/tiramisu dates.png
+assets/stadium-bg-original.png
+assets/stadium-bg-source.png
+assets/stadium-bg.png
+assets/ball*.png

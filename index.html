@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="description" content="Choco Dubai Football Penalty Shootout - Score 15 goals in 60 seconds!">
+  <title>Choco Dubai Football Shootout</title>
+  <link rel="stylesheet" href="css/style.css?v=2">
+</head>
+<body>
+  <div id="game-wrapper">
+    <!-- Stadium background layer -->
+    <div id="stadium-bg" aria-hidden="true"></div>
+
+    <!-- Atmospheric overlays: glow + crowd shimmer -->
+    <div id="stadium-glow" aria-hidden="true"></div>
+    <div id="crowd-layer" aria-hidden="true">
+      <div class="crowd-wave"></div>
+      <div class="crowd-wave crowd-wave--delay"></div>
+    </div>
+
+    <!-- Main game canvas -->
+    <canvas id="game-canvas"></canvas>
+
+    <!-- HUD -->
+    <div id="hud">
+      <div class="hud-row">
+        <div class="hud-item">
+          <span class="hud-label">Goals</span>
+          <span id="goals-display" class="hud-value">0 / 15</span>
+        </div>
+        <div class="hud-item hud-timer">
+          <span class="hud-label">Time</span>
+          <span id="timer-display" class="hud-value">60</span>
+        </div>
+        <div class="hud-item">
+          <span class="hud-label">Saves</span>
+          <span id="saves-display" class="hud-value">0</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Drag aim indicator -->
+    <div id="aim-line" aria-hidden="true"></div>
+
+    <!-- Goal celebration overlay -->
+    <div id="goal-celebration" class="hidden" aria-hidden="true">
+      <div class="goal-text">GOAL!</div>
+      <div class="confetti-container" id="confetti-container"></div>
+    </div>
+
+    <!-- Save flash overlay -->
+    <div id="save-flash" class="hidden" aria-hidden="true">
+      <div class="save-text">SAVED!</div>
+    </div>
+
+    <!-- Product selection screen -->
+    <div id="select-screen" class="overlay-screen overlay-scroll">
+      <div class="overlay-content overlay-content--wide">
+        <h1>CHOCO DUBAI</h1>
+        <h2>Choose Your Goalkeeper</h2>
+        <p class="hint">Pick a product to defend the goal — win and claim it as your gift!</p>
+        <div id="product-grid" class="product-grid"></div>
+        <button id="select-continue-btn" class="game-btn" disabled>CONTINUE</button>
+      </div>
+    </div>
+
+    <!-- Start screen -->
+    <div id="start-screen" class="overlay-screen hidden">
+      <div class="overlay-content">
+        <h1>CHOCO DUBAI</h1>
+        <h2>Penalty Shootout</h2>
+        <div class="selected-product-banner">
+          <img id="selected-product-preview" alt="Selected product" class="selected-product-banner__img">
+          <p>Goalkeeper: <span id="selected-product-name"></span></p>
+        </div>
+        <p>Score <strong>15 goals</strong> in <strong>60 seconds</strong></p>
+        <p class="hint">Drag or tap the ball to shoot</p>
+        <button id="start-btn" class="game-btn">KICK OFF</button>
+        <button id="select-back-btn" class="game-btn game-btn--ghost">CHANGE PRODUCT</button>
+      </div>
+    </div>
+
+    <!-- Win screen -->
+    <div id="win-screen" class="overlay-screen hidden">
+      <div class="overlay-content win-content">
+        <div class="trophy">🏆</div>
+        <h1>YOU WIN!</h1>
+        <img id="win-product-img" alt="Your prize" class="prize-product-img">
+        <p id="win-prize-text" class="prize-text"></p>
+        <p id="win-stats"></p>
+        <button id="claim-gift-btn" class="game-btn">CLAIM YOUR GIFT</button>
+        <button id="replay-win-btn" class="game-btn game-btn--ghost">PLAY AGAIN</button>
+      </div>
+    </div>
+
+    <!-- Prize claim form -->
+    <div id="claim-screen" class="overlay-screen overlay-scroll hidden">
+      <div class="overlay-content overlay-content--wide">
+        <h1>CLAIM YOUR GIFT</h1>
+        <div class="claim-prize-row">
+          <img id="claim-product-img" alt="Prize product" class="prize-product-img prize-product-img--small">
+          <p id="claim-product-label" class="claim-product-label"></p>
+        </div>
+        <p class="hint">Fill in your details and we will contact you about your Choco Dubai gift.</p>
+        <form id="claim-form" class="claim-form" novalidate>
+          <label class="claim-field">
+            <span>Full Name</span>
+            <input type="text" id="claim-name" name="full_name" autocomplete="name" required placeholder="Your full name">
+            <em id="error-fullName" class="field-error"></em>
+          </label>
+          <label class="claim-field">
+            <span>Phone Number</span>
+            <input type="tel" id="claim-phone" name="phone" autocomplete="tel" required placeholder="+971 50 000 0000">
+            <em id="error-phone" class="field-error"></em>
+          </label>
+          <label class="claim-field">
+            <span>Email</span>
+            <input type="email" id="claim-email" name="email" autocomplete="email" required placeholder="you@email.com">
+            <em id="error-email" class="field-error"></em>
+          </label>
+          <button type="submit" id="claim-submit-btn" class="game-btn">SUBMIT</button>
+        </form>
+      </div>
+    </div>
+
+    <!-- Claim success -->
+    <div id="claim-success-screen" class="overlay-screen hidden">
+      <div class="overlay-content">
+        <div class="trophy">🎁</div>
+        <h1>THANK YOU!</h1>
+        <p>Your gift claim has been sent to Choco Dubai.</p>
+        <p class="hint">Our team will contact you soon at the email you provided.</p>
+        <button id="claim-success-done-btn" class="game-btn">DONE</button>
+      </div>
+    </div>
+
+    <!-- Lose screen -->
+    <div id="lose-screen" class="overlay-screen hidden">
+      <div class="overlay-content lose-content">
+        <h1>TRY AGAIN</h1>
+        <p id="lose-stats"></p>
+        <button id="replay-lose-btn" class="game-btn">RETRY</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/products.js?v=5"></script>
+  <script src="js/assets.js?v=13"></script>
+  <script src="js/layout.js?v=19"></script>
+  <script src="js/physics.js"></script>
+  <script src="js/goalkeeper.js"></script>
+  <script src="js/renderer.js?v=17"></script>
+  <script src="js/claim.js?v=2"></script>
+  <script src="js/game.js?v=16"></script>
+  <script src="js/ui.js?v=2"></script>
+  <script src="js/main.js?v=17"></script>
+</body>
+</html>
